@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ami&M - Đồng hành khởi thịnh vượng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        
+        :root {
+            --primary: #1a2b6d;
+            --accent: #ff334c;
+            --blue-light: #2c6cff;
+            --text-dark: #333;
+            --text-light: #7c87a7;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Basic Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Be Vietnam Pro", sans-serif; background: #f5f7fb; color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        .header {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 80px; z-index: 100;
+        }
+        .logo { font-size: 32px; font-weight: 800; color: white; letter-spacing: 2px; }
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        .language { display: flex; background: rgba(255,255,255,0.15); border-radius: 30px; backdrop-filter: blur(5px); }
+        .language a { padding: 8px 18px; color: white; font-size: 13px; font-weight: 600; }
+        .language a.active { background: var(--blue-light); border-radius: 30px; }
+        .menu-btn { border: 1px solid rgba(255,255,255,0.5); border-radius: 30px; padding: 10px 25px; color: white; cursor: pointer; transition: 0.3s; }
+        .menu-btn:hover { background: white; color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; position: relative;
+            background: url("Banner_AmiM2.webp") center/cover no-repeat;
+            display: flex; align-items: center; padding: 0 80px;
+        }
+        .hero::before {
+            content: ""; position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(6,30,76,0.9) 0%, rgba(6,30,76,0.4) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
+        .hero-title { font-size: clamp(40px, 8vw, 72px); font-weight: 800; color: white; line-height: 1.1; }
+        .hero-shape {
+            position: absolute; bottom: -100px; left: -150px;
+            width: 800px; height: 450px;
+            background: linear-gradient(90deg, var(--blue-light), #0a3c88);
+            border-radius: 300px; transform: rotate(-12deg); opacity: 0.8; z-index: 1;
+        }
+
+        /* --- ABOUT SECTION --- */
+       .friendship-hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #000; /* Nền tối phòng trường hợp ảnh chưa load */
+}
+
+/* Ảnh nền */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Container nội dung */
+.hero-container {
+    position: relative;
+    z-index: 10; /* Nổi trên ảnh và wave */
+}
+
+.hero-label {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
+    color: #fff;
+    font-size: 60px; /* Font size lớn như hình */
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3); /* Giúp chữ nổi bật trên nền ảnh */
+}
+
+.hero-text p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 550px;
+}
+
+/* Nút bấm màu xanh tím */
+.btn-ami-journey {
+    display: inline-flex;
+    align-items: center;
+    background: #2e3192;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-ami-journey:hover {
+    background: #1e206b;
+    transform: translateY(-2px);
+}
+
+/* Trang trí: Dải màu đáy */
+.hero-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    /* Gradient từ Xanh sang Tím sang Đỏ */
+    background: linear-gradient(90deg, #1d71b8 0%, #2e3192 40%, #be1e2d 100%);
+    /* Tạo độ cong lượn sóng */
+    clip-path: ellipse(85% 100% at 50% 100%);
+    z-index: 5;
+}
+
+/* Các chấm tròn bay lơ lửng */
+.dot {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 8;
+}
+
+.dot-red {
+    width: 70px; height: 70px;
+    background: #ed1c24;
+    top: 15%; right: 15%;
+}
+
+.dot-green {
+    width: 55px; height: 55px;
+    background: #8cc63f;
+    bottom: 25%; right: 10%;
+}
+
+.dot-outline {
+    width: 35px; height: 35px;
+    border: 2px solid rgba(255,255,255,0.6);
+    top: 45%; left: 55%;
+}
+
+/* Responsive cho Mobile */
+@media (max-width: 768px) {
+    .hero-title { font-size: 35px; }
+    .hero-wave { height: 100px; clip-path: none; }
+}
+        .primary-btn {
+            display: inline-block; margin-top: 30px; background: var(--primary); color: white;
+            padding: 16px 35px; border-radius: 50px; font-weight: 600; box-shadow: 0 10px 20px rgba(26,43,109,0.2);
+        }
+        .primary-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(26,43,109,0.3); }
+
+        /* --- MISSION SECTION --- */
+        .mission { padding: 100px 80px; background: #f8faff; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 36px; color: var(--primary); margin-top: 10px; }
+        .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .mission-list { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        .mission-card {
+            display: flex; gap: 20px; padding: 25px; background: white;
+            border-radius: 20px; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .mission-card:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .mission-icon { width: 50px; height: 50px; background: #eef2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--blue-light); }
+        .mission-card h4 { color: var(--primary); margin-bottom: 8px; font-weight: 700; }
+
+   
+.stats-section {
+    padding: 100px 80px;
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+.stats-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.stats-main-title {
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--blue-light);
+    margin: 20px 0;
+}
+
+.brand-name {
+    color: #b05c7c; /* Màu hồng đặc trưng Ami&M */
+}
+
+.stats-description {
+    color: var(--text-light);
+    font-size: 16px;
+    max-width: 450px;
+    line-height: 1.8;
+}
+
+/* Right side items */
+.stats-list-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    padding: 35px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: var(--transition);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-item:hover {
+    padding-left: 15px;
+    background: rgba(245, 247, 251, 0.5);
+}
+
+.stat-icon-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    background: #f8faff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 30px;
+}
+
+.stat-icon-wrapper img {
+    width: 35px;
+    opacity: 0.8;
+}
+
+.red-dot {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.stat-number {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.stat-label {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Mobile responsive */
+@media (max-width: 900px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .stats-section {
+        padding: 60px 30px;
+    }
+    .stats-main-title {
+        font-size: 40px;
+    }
+}
+/* --- TESTIMONIAL SECTION --- */
+.testimonial {
+    background: #061e4c; /* Màu xanh đậm nền tảng */
+    color: white;
+}
+
+/* Quote Hero */
+.quote-hero {
+    position: relative;
+    height: 500px;
+    background: url('section-su-menh-item-1-1.webp') center/cover no-repeat;
+    background-size: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.quote-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(6,30,76,0.2), rgba(6,30,76,0.9));
+}
+
+.quote-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 0 30px;
+}
+
+.quote-text {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.highlight-text {
+    opacity: 0.6;
+    font-weight: 400;
+}
+
+/* Testimonial Detail */
+.testimonial-detail {
+    padding: 100px 80px;
+    background: radial-gradient(circle at bottom right, #1a2b6d 0%, #061e4c 100%);
+    overflow: hidden;
+}
+
+.testimonial-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.main-testimonial {
+    font-size: 20px;
+    line-height: 1.8;
+    margin: 30px 0;
+    font-weight: 300;
+}
+
+.author-name {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.author-title {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* Nav Thumbs */
+.author-nav {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.nav-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+    opacity: 0.5;
+}
+
+.nav-thumb.active, .nav-thumb:hover {
+    border-color: #fff;
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.nav-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Image Side */
+.testimonial-image-side {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.main-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+}
+
+.main-portrait img {
+    width: 100%;
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5));
+}
+
+.quote-icon {
+    position: absolute;
+    top: 10%;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ff334c, #d91e5b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(255,51,76,0.4);
+}
+
+.quote-icon .icon {
+    font-size: 40px;
+    color: white;
+    transform: translateY(5px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .testimonial-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .author-nav { justify-content: center; }
+    .quote-hero { height: 400px; }
+    .quote-text { font-size: 24px; }
+    .testimonial-detail { padding: 60px 30px; }
+}
+/* --- NEWS SECTION --- */
+.news-section {
+    background: #2a1f55; /* Màu nền tím đậm chủ đạo */
+    padding: 100px 5%;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+/* Khối decor bo tròn phía sau bên trái */
+.news-bg-decor {
+    position: absolute;
+    top: -100px;
+    left: -150px;
+    width: 600px;
+    height: 600px;
+    background: linear-gradient(135deg, #5c2a4c 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.6;
+}
+
+.news-container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.news-title {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.news-desc {
+    font-size: 15px;
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #2a1f55;
+}
+
+/* Slider & Cards */
+.news-slider-wrapper {
+    position: relative;
+}
+
+.news-slider {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    scrollbar-width: none; /* Ẩn scrollbar cho Firefox */
+}
+
+.news-slider::-webkit-scrollbar { display: none; } /* Ẩn scrollbar cho Chrome/Safari */
+
+.news-card {
+    min-width: 320px;
+    background: transparent;
+}
+
+.news-thumb {
+    position: relative;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.news-card:hover .news-thumb img {
+    transform: scale(1.1);
+}
+
+.tag-featured {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: white;
+    color: #2a6cff;
+    padding: 6px 15px;
+    border-radius: 20px 20px 20px 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.news-item-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-date {
+    font-size: 13px;
+    opacity: 0.5;
+}
+
+/* Nút điều hướng */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.slider-nav button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #3c34ba;
+    border: none;
+    color: white;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.slider-nav button:hover {
+    background: white;
+    color: #3c34ba;
+}
+
+.nav-prev { margin-left: -22px; }
+.nav-next { margin-right: -22px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+    .news-header { text-align: center; }
+}
+/* --- CAREERS SECTION --- */
+.careers-section {
+    padding: 100px 5% 0 5%;
+    background: #fff;
+    text-align: center;
+}
+
+.careers-title {
+    font-size: 42px;
+    font-weight: 800;
+    margin: 20px 0;
+    color: var(--primary);
+}
+
+.blue-text { color: var(--blue-light); }
+
+.careers-desc {
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.career-btn {
+    background: #2a2c7b;
+    padding: 15px 40px;
+}
+
+.careers-image {
+    margin-top: 50px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.careers-image img {
+    width: 100%;
+    display: block;
+}
+
+/* --- FOOTER --- */
+.main-footer {
+    background: #061e4c;
+    color: white;
+    padding: 80px 5% 30px 5%;
+    font-size: 14px;
+}
+
+.footer-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+}
+
+.footer-logo {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.newsletter-text {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.newsletter-form {
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    padding: 5px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    flex: 1;
+    outline: none;
+}
+
+.newsletter-form button {
+    background: var(--blue-light);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Footer Links */
+.footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 40px;
+}
+
+.link-col h4 {
+    font-size: 13px;
+    margin-bottom: 25px;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+.link-col ul li { margin-bottom: 15px; }
+.link-col ul li a { color: white; opacity: 0.8; }
+.link-col ul li a:hover { opacity: 1; color: var(--blue-light); }
+
+.contact-col p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.contact-col span { font-weight: 700; display: block; margin-bottom: 2px; }
+
+.footer-bottom {
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    opacity: 0.5;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .footer-container { grid-template-columns: 1fr; gap: 50px; }
+    .footer-links { grid-template-columns: 1fr 1fr; }
+    .careers-title { font-size: 32px; }
+}
+/* --- RESPONSIVE OPTIMIZATION --- */
+
+
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 20px;
+    }
+    .logo {
+        font-size: 24px;
+    }
+    .hero {
+        padding: 0 20px;
+        text-align: center;
+        justify-content: center;
+    }
+    .hero-title {
+        font-size: 36px;
+    }
+    .hero-shape {
+        width: 120%;
+        left: -10%;
+        bottom: -50px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .about-hero, .mission, .stats-section, .testimonial-detail, .news-section {
+        padding: 60px 20px;
+    }
+    .about-container, .mission-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .about-image-box {
+        height: 300px;
+    }
+    .about-text h2 {
+        font-size: 28px;
+    }
+    .section-header h2 {
+        font-size: 26px;
+    }
+}
+
+/* (Ecosystem) trên Mobile */
+
+@media (max-width: 768px) {
+    .eco-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .eco-right {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .main-card {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        position: relative;
+        order: -1; /* Đưa thẻ nội dung chính lên đầu */
+    }
+    .main-card-content {
+        padding: 30px 20px;
+    }
+    
+    /* Biến các icon quỹ đạo thành hàng ngang/grid */
+    .orbit-item {
+        position: static; /* Hủy bỏ absolute */
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 15px 20px;
+        border-radius: 15px;
+        gap: 15px;
+    }
+    .orbit-item img {
+        margin-bottom: 0;
+        width: 30px;
+    }
+    .photo-deco {
+        height: 250px;
+        border-radius: 100px 30px 100px 30px;
+    }
+}
+
+/* 4. Tin tức & Thống kê */
+@media (max-width: 768px) {
+    .stat-item {
+        padding: 20px 0;
+    }
+    .stat-number {
+        font-size: 32px;
+    }
+    .news-card {
+        min-width: 280px; /* Thu nhỏ card tin tức */
+    }
+    .news-title {
+        font-size: 32px;
+    }
+    .slider-nav {
+        display: none; /* Ẩn nút điều hướng trên mobile, dùng vuốt tay */
+    }
+    .news-slider {
+        padding-bottom: 10px;
+    }
+}
+
+/* 5. Footer */
+@media (max-width: 600px) {
+    .footer-links {
+        grid-template-columns: 1fr; /* Chồng hàng dọc các cột link */
+        gap: 30px;
+    }
+    .newsletter-form {
+        flex-direction: column;
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+    .newsletter-form input {
+        background: rgba(255,255,255,0.1);
+        border-radius: 30px;
+        margin-bottom: 10px;
+        width: 100%;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+:root {
+            --purple-gradient: linear-gradient(145deg, #6b2176 0%, #bf1e2e 100%);
+            --blue-ami: #2e3192;
+            --red-ami: #bf1e2e;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .ecosystem-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+        }
+
+        /* KHỐI BÊN PHẢI: Bo tròn sâu bằng clip-path */
+        .right-panel {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 45%; /* Điều chỉnh độ rộng khối tím */
+            height: 100%;
+            background: var(--purple-gradient);
+            /* Đây là bí quyết: tạo hình bầu dục lệch trái để bo tròn */
+            clip-path: ellipse(100% 100% at 100% 50%);
+            z-index: 1;
+        }
+
+        .container-custom {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        /* NỘI DUNG BÊN TRÁI */
+        .content-left {
+            padding-right: 50px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* TRỤC LOGO GIỮA */
+        .logo-timeline {
+            position: absolute;
+            left: 55%; /* Nằm ngay điểm bắt đầu của khối tím */
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 3;
+        }
+
+        .dashed-line {
+            position: absolute;
+            height: 120%;
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            z-index: -1;
+        }
+
+        .circle-item {
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            padding: 12px;
+        }
+
+        .circle-item.active {
+            background: #1a1b4b; /* Màu xanh đậm icon trên cùng */
+        }
+
+        /* NỘI DUNG BÊN PHẢI */
+        .content-right {
+            color: #fff;
+            padding-left: 80px; /* Đẩy chữ vào trong để không dính lề cong */
+        }
+
+        .btn-outline-white {
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 8px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-outline-white:hover {
+            background: #fff;
+            color: var(--red-ami);
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 991px) {
+            .right-panel { display: none; }
+            .logo-timeline { display: none; }
+            .content-left { text-align: center; padding: 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Ami&M</div>
+        <div class="header-right">
+            <nav class="language">
+                <a href="#" class="active">VIE</a>
+                <a href="#">ENG</a>
+            </nav>
+            <div class="menu-btn">MENU ☰</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">ĐỒNG HÀNH<br>KHỞI THỊNH VƯỢNG!</h1>
+        </div>
+        <div class="hero-shape"></div>
+    </section>
+
+   <section class="friendship-hero">
+    <div class="hero-bg">
+        <img src="73a05859-06ab-4a54-9ad9-9a71b75d084c.jpg" alt="Ami&M Friendship">
+    </div>
+
+    <div class="container hero-container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <span class="hero-label">• CÔNG TY CỔ PHẦN TẬP ĐOÀN AMI&M VIỆT NAM</span>
+                    <h1 class="hero-title">KHỞI NGUỒN TỪ<br>TÌNH BẰNG HỮU</h1>
+                    
+                    <div class="hero-text">
+                        <p>Bắt đầu từ năm 2005 – thời điểm những người bạn cùng chung chí hướng chia sẻ những ý tưởng đầu tiên về AMITICAS, cùng nhau nỗ lực không ngừng nghỉ để đến 9.9.2019, Ami&M chính thức đi vào hoạt động.</p>
+                        <p>Tại Ami&M, chúng tôi được sống và làm việc hết mình! Được gắn bó và kết nối cùng những người bằng hữu mà chúng tôi gọi là ANH EM - AM, được bứt phá các giới hạn bản thân để phát triển, thoả sức thử thách và gắn bó nhiệt thành để cùng nhau kiến tạo các giá trị mà mình tin tưởng.</p>
+                    </div>
+
+                    <a href="#" class="btn-ami-journey">HÀNH TRÌNH CỦA AMI&M <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dot dot-red"></div>
+    <div class="dot dot-green"></div>
+    <div class="dot dot-outline"></div>
+
+    <div class="hero-wave"></div>
+</section>
+
+    <section class="mission">
+        <div class="section-header">
+            <span class="about-label">SỨ MỆNH</span>
+            <h2>Mang lại cuộc sống tốt đẹp hơn</h2>
+        </div>
+        <div class="mission-grid">
+            <div class="mission-list">
+                <div class="mission-card">
+                    <div class="mission-icon">❤</div>
+                    <div>
+                        <h4>VỚI NHÂN VIÊN</h4>
+                        <p>Tạo cơ hội phát triển tối đa và môi trường gắn kết bền chặt.</p>
+                    </div>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">🤝</div>
+                    <div>
+                        <h4>VỚI KHÁCH HÀNG</h4>
+                        <p>Cung cấp dịch vụ tiêu chuẩn quốc tế và trải nghiệm vượt trội.</p>
+                    </div>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">👥</div>
+                    <div>
+                        <h4>VỚI ĐỐI TÁC</h4>
+                        <p>Minh bạch để xây dựng niềm tin, cùng nhau phát triển thịnh vượng.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-right">
+                <img src="section-su-menh-item-1-1.webp" style="width:100%; border-radius:30px;" alt="Mission">
+            </div>
+        </div>
+    </section>
+
+<section class="ecosystem-section">
+    <div class="right-panel"></div>
+
+    <div class="container container-custom">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-7">
+                <div class="content-left ps-lg-5">
+                    <p class="text-primary fw-bold mb-2 small">• LĨNH VỰC ĐẦU TƯ</p>
+                    <h1 class="hero-title mb-4">
+<span style="color: #2e3192; font-weight: 700;">Ami&M</span> 
+    
+    <span style="color: #333333;"> là đối tác tư vấn - đầu tư bền vững, phát triển dịch vụ cao cấp và</span> 
+    
+    <span style="color: #bf1e2e; font-weight: 700;"> nâng tầm giáo dục trải nghiệm.</span>
+</h2>
+                    </h1>
+                    <p class="text-muted mb-5" style="max-width: 500px;">
+                        Với hệ sinh thái tối ưu, Ami&M truyền cảm hứng xây dựng sự thịnh vượng đích thực cho những Người đồng hành và tạo lập di sản xứng tầm cho thế hệ tương lai.
+                    </p>
+                    <img src="section-linh-vuc-dau-tu-deco-2.webp" class="img-fluid" style="max-width: 450px;" alt="People">
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="content-right text-center">
+                    <img src="https://amigroup.com.vn/wp-content/uploads/2025/06/logo-training-blue.svg" width="220" class="mb-5">
+                    <p class="small text-uppercase mb-2" style="letter-spacing: 2px;">Cung cấp dịch vụ</p>
+                    <h3 class="fw-bold mb-4">QUẢN LÝ & KHAI THÁC TÀI SẢN,<br> CHUỖI CƠ SỞ LƯU TRÚ.</h3>
+                    <a href="#" class="btn-outline-white">Tìm hiểu thêm →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="logo-timeline d-none d-lg-flex">
+        <div class="dashed-line"></div>
+        <div class="circle-item active"><img src="https://amigroup.com.vn/wp-content/uploads/2025/06/logo-training-blue.svg" class="img-fluid"></div>
+        <div class="circle-item"><img src="https://amigroup.com.vn/wp-content/uploads/2025/06/logo-training-blue.svg" class="img-fluid"></div>
+        <div class="circle-item"><img src="https://amigroup.com.vn/wp-content/uploads/2025/06/logo-training-blue.svg" class="img-fluid"></div>
+        <div class="circle-item"><img src="https://amigroup.com.vn/wp-content/uploads/2025/06/logo-training-blue.svg" class="img-fluid"></div>
+        <div class="circle-item"><img src="https://amigroup.com.vn/wp-content/uploads/2025/06/logo-training-blue.svg" class="img-fluid"></div>
+    </div>
+</section>
+<section class="stats-section">
+    <div class="stats-container">
+        
+        <div class="stats-content-left">
+            <span class="about-label">• TỪNG BƯỚC PHÁT TRIỂN</span>
+            <h2 class="stats-main-title">Dấu ấn <span class="brand-name">Ami&M</span></h2>
+            <p class="stats-description">
+                Những con số chỉ là một phần của câu chuyện, ý nghĩa thực sự là những dấu ấn sâu đậm về sự đổi mới, trách nhiệm xã hội và sự tin cậy từ những Người đồng hành.
+            </p>
+        </div>
+
+        <div class="stats-list-right">
+            
+            <div class="stat-item">
+                <div class="stat-icon-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2452/2452207.png" alt="icon"> <div class="red-dot"></div>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">686 tỷ</span>
+                    <p class="stat-label">Tổng tài sản và Vốn chủ sở hữu</p>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1150/1150592.png" alt="icon">
+                    <div class="red-dot"></div>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">93,9 tỷ</span>
+                    <p class="stat-label">Doanh thu thuần</p>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3501/3501192.png" alt="icon">
+                    <div class="red-dot"></div>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">24,6 tỷ</span>
+                    <p class="stat-label">Lợi nhuận gộp</p>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2618/2618245.png" alt="icon">
+                    <div class="red-dot"></div>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">20+</span>
+                    <p class="stat-label">Dự án trọng điểm</p>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1698/1698535.png" alt="icon">
+                    <div class="red-dot"></div>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">03 văn phòng</span>
+                    <p class="stat-label">Trên các tỉnh thành</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="testimonial">
+    
+    <div class="quote-hero">
+        <div class="quote-overlay"></div>
+        <div class="quote-content">
+            <h2 class="quote-text">
+                “Tình bằng hữu, sự chính trực và tinh thần tự nâng tầm hun đúc nên tinh thần của một tổ chức <span class="highlight-text">không ngừng học tập để kiến tạo giá trị.</span>”
+            </h2>
+        </div>
+    </div>
+
+    <div class="testimonial-detail">
+        <div class="testimonial-container">
+            
+            <div class="testimonial-text-side">
+                <span class="about-label">• HỢP TÁC VỮNG BỀN</span>
+                <p class="main-testimonial">
+                    Chúng tôi thực sự hứng khởi khi đồng hành cùng Ami&M bởi ở đây có một đội ngũ nhân sự không chỉ giàu kinh nghiệm trong lĩnh vực ngân hàng - tài chính mà quan trọng hơn đầy nhiệt tâm với mong muốn đóng góp vào sự phát triển chung của quá trình giáo dục định hướng thế hệ trẻ.
+                </p>
+                
+                <div class="author-info">
+                    <h4 class="author-name">TS. Đinh Thanh Vân</h4>
+                    <p class="author-title">Phó trưởng Khoa Ngân hàng - Tài chính, ĐH Kinh tế, ĐHQG Hà Nội</p>
+                </div>
+
+                <div class="author-nav">
+                    <div class="nav-thumb active"><img src="section-hop-tac-vung-ben-item-2.webp" alt="TS. Vân"></div>
+                    <div class="nav-thumb"><img src="section-hop-tac-vung-ben-item-2.webp" alt="Expert 2"></div>
+                    <div class="nav-thumb"><img src="section-hop-tac-vung-ben-item-2.webp" alt="Expert 3"></div>
+                </div>
+            </div>
+
+            <div class="testimonial-image-side">
+                <div class="main-portrait">
+                    <img src="section-hop-tac-vung-ben-item-2.webp" alt="TS. Đinh Thanh Vân">
+                    <div class="quote-icon">
+                        <span class="icon">❞</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="news-section">
+    <div class="news-bg-decor"></div> <div class="news-container">
+        <div class="news-header">
+            <span class="about-label">• DANH SÁCH TIN TỨC</span>
+            <h2 class="news-title">Có gì mới<br>tại Ami&M?</h2>
+            <p class="news-desc">
+                Ami&M, viết tắt của Amity and More. Tình bằng hữu và hơn thế nữa chính là cái tên và cũng là sự khẳng định cho tôn chỉ mà chúng tôi luôn tâm niệm.
+            </p>
+            <a href="#" class="btn-outline">Xem tất cả →</a>
+        </div>
+
+        <div class="news-slider-wrapper">
+            <div class="news-slider">
+                
+                <div class="news-card">
+                    <div class="news-thumb">
+                        <img src="https://amigroup.com.vn/wp-content/uploads/2025/06/5.png" alt="Tin tức">
+                        <span class="tag-featured">Nổi bật</span>
+                    </div>
+                    <div class="news-info">
+                        <h4 class="news-item-title">20/10 Tràn ngập tiếng cười ấm áp tại văn phòng Ami&M</h4>
+                        <span class="news-date">24/12/2023</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-thumb">
+                        <img src="https://amigroup.com.vn/wp-content/uploads/2025/06/5.png" alt="Tin tức">
+                        <span class="tag-featured">Nổi bật</span>
+                    </div>
+                    <div class="news-info">
+                        <h4 class="news-item-title">20/10 Tràn ngập tiếng cười ấm áp tại văn phòng Ami&M</h4>
+                        <span class="news-date">24/12/2023</span>
+                    </div>
+                </div>
+
+                </div>
+
+            <div class="slider-nav">
+                <button class="nav-prev">❮</button>
+                <button class="nav-next">❯</button>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="careers-section">
+    <div class="careers-container">
+        <span class="about-label">• ĐỒNG HÀNH TIẾN BƯỚC</span>
+        <h2 class="careers-title">Chào đón bạn trở thành<br><span class="blue-text">Người đồng hành tiếp theo!</span></h2>
+        <p class="careers-desc">Bạn thích một môi trường làm việc năng động, sáng tạo và gắn kết?<br>Hãy ứng tuyển để trở thành thành viên trong gia đình Ami&M!</p>
+        <a href="#" class="primary-btn career-btn">Cơ hội việc làm →</a>
+        
+        <div class="careers-image">
+            <img src="https://amigroup.com.vn/wp-content/uploads/2024/08/Frame-1000007456.webp" alt="Ami&M Team">
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo">Ami&M</div>
+            <p class="newsletter-text">ĐĂNG KÝ NHẬN THÔNG TIN TỪ AMI&M</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Nhập Email của bạn">
+                <button type="submit">Đăng ký</button>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <div class="link-col">
+                <h4>KHÁM PHÁ</h4>
+                <ul>
+                    <li><a href="#">Trang chủ</a></li>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Từ điển Ami&M</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                </ul>
+            </div>
+            <div class="link-col">
+                <h4>MẠNG XÃ HỘI</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+            <div class="link-col contact-col">
+                <h4>LIÊN HỆ</h4>
+                <p><span>Địa chỉ:</span> Số 14 phố Đỗ Hành, phường Nguyễn Du, quận Hai Bà Trưng, thành phố Hà Nội</p>
+                <p><span>Điện thoại:</span> (+84) 243 201 2889</p>
+                <p><span>Email:</span> info@amigroup.com.vn</p>
+                <p><span>Website:</span> amigroup.com.vn</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Copyright 2024 © AMI&M. All rights reserved.</p>
+    </div>
+</footer>
+    <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+    <script>
+        // Hiệu ứng Scroll Top
+        window.onscroll = function() {
+            const btn = document.getElementById("scrollTop");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add("show");
+            } else {
+                btn.classList.remove("show");
+            }
+        };
+
+        // Logic cập nhật Hệ sinh thái
+        function updateEco(title, desc, color) {
+            document.getElementById('cardTitle').innerText = title;
+            document.getElementById('cardDesc').innerText = desc;
+            document.getElementById('mainCard').style.backgroundColor = color;
+            
+            // Cập nhật trạng thái active
+            document.querySelectorAll('.orbit-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
